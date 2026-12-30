@@ -1,0 +1,4 @@
+@import 'tailwindcss';
+
+body { @apply bg-white text-stone-900 antialiased; }
+#root { isolation: isolate; }
