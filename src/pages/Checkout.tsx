@@ -6,6 +6,7 @@ import { z } from 'zod'
 import { unlock, unlocked } from '../access'
 import { PRICE, SiteHeader, linkButton } from '../components/site'
 import { Button, inputClass } from '../components/ui'
+import { PLANNER } from '../links'
 
 const schema = z.object({
   name: z.string().trim().min(1, 'Enter your name'),
@@ -49,7 +50,7 @@ export function Checkout({ result }: { result: string }) {
             <CircleCheck className="mx-auto size-12 text-emerald-700" aria-hidden />
             <h1 className="mt-4 text-2xl font-bold">{demo ? 'Demo order complete' : 'Thank you'}</h1>
             <p className="mt-2 text-stone-600">{demo ? 'Nothing was charged and your details were not saved.' : 'Once your payment is confirmed, we email your access link.'}</p>
-            <a href={unlocked() ? '#planner' : '#home'} className={`${linkButton('primary')} mt-6`}>{unlocked() ? 'Open the planner' : 'Back to home'}</a>
+            <a href={unlocked() ? PLANNER : '#home'} className={`${linkButton('primary')} mt-6`}>{unlocked() ? 'Open the planner' : 'Back to home'}</a>
           </div>
         ) : (
           <>

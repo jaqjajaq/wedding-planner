@@ -18,6 +18,8 @@ export function same(a: string, b: string) {
   return x.length === y.length && timingSafeEqual(x, y)
 }
 
+export const ACCESS_COOKIE = 'bloom_access'
+
 // An access token is the payment and buyer, signed. The same payment always gives the same token,
 // so no database is needed and a repeated webhook can't create a second link.
 export function accessToken(ref: string, email: string) {

@@ -4,5 +4,5 @@
     "strict": true, "noEmit": true, "skipLibCheck": true,
     "types": ["node"], "typeRoots": ["../node_modules/@types"]
   },
-  "include": ["."]
+  "include": [".", "../middleware.ts"]
 }

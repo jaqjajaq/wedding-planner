@@ -1,9 +1,7 @@
+// The public site: landing, checkout and access. Nothing from the planner may be imported here.
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
-import { App } from './App'
 import './index.css'
-import { loadData } from './store'
+import { Site } from './Site'
 
-void loadData().finally(() => {
-  createRoot(document.getElementById('root')!).render(<StrictMode><App /></StrictMode>)
-})
+createRoot(document.getElementById('root')!).render(<StrictMode><Site /></StrictMode>)

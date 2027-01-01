@@ -9,7 +9,7 @@ You need [Node.js](https://nodejs.org) 24 and [pnpm](https://pnpm.io/installatio
     pnpm install
     pnpm dev
 
-`pnpm dev` runs the pages only, with the planner unlocked. Checkout needs the server functions (see [Test locally](#test-locally)).
+`pnpm dev` runs the pages only, with the planner open at `/planner/`. Checkout needs the server functions (see [Test locally](#test-locally)).
 
 ## 2. Ganap (payments)
 
@@ -29,7 +29,7 @@ Do this first, because accounts are reviewed. Docs: https://ganap.net/docs/
 ## 4. Vercel (hosting)
 
 1. [Sign up with GitHub](https://vercel.com/signup).
-2. Add a new project and import this repository. Keep the detected **Vite** preset.
+2. Add a new project and import this repository. Keep the detected **Vite** preset and its build settings (`vercel.json` sets the build command).
 3. Add these environment variables:
 
 | Name | Value |
@@ -59,10 +59,10 @@ In the Ganap project, set the callback URL to:
 
 ## 6. Make a test payment
 
-1. Open your site. Only the landing page and checkout should be available.
+1. In a private window, open your site, then add `/planner/` to the address. You should be sent back to the landing page.
 2. Buy with the email you used for Resend.
 3. On Ganap's payment page, press **Simulate successful payment**.
-4. Open the link in the email. The planner unlocks in that browser.
+4. Open the link in the email. The planner opens in that browser.
 
 ## Test locally
 
@@ -70,7 +70,7 @@ Copy `.env.example` to `.env.local`, fill it in with `APP_URL=http://localhost:3
 
     pnpm dlx vercel dev
 
-Checkout works, but Ganap cannot reach your computer, so no email is sent. Test the full flow on Vercel.
+Checkout works, but Ganap cannot reach your computer, so no email is sent. Test the full flow and the planner's access check on Vercel. `pnpm preview` does not run the check.
 
 ## Before taking real money
 
@@ -86,9 +86,10 @@ Checkout works, but Ganap cannot reach your computer, so no email is sent. Test 
 | "The payment could not be started" | The Vercel function logs for `/api/checkout`, the UUID and secret, and that the project is a Payment Portal |
 | Paid, but no email | Vercel logs for `/api/ganap-webhook`, the callback URL, and the Resend key and sender |
 | "This access link is not valid" | The whole link was copied, and `ACCESS_SECRET` has not changed |
+| "Open the planner" returns to the landing page | Open the emailed link again in that browser, and check that cookies are allowed |
 
 ## Known limits
 
-- The planner lock runs in the browser, so someone using developer tools can get around it.
+- A buyer can share their access link, and it works for whoever opens it.
 - Planner data stays in one browser. Back it up with **Data** in the app. Opening the access link on another device unlocks it but does not move the data.
 - There is no database, so access cannot be cancelled for one buyer.

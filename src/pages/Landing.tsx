@@ -1,6 +1,7 @@
 import { CalendarClock, Store, Users } from 'lucide-react'
 import { unlocked } from '../access'
 import { PRICE, SiteHeader, linkButton } from '../components/site'
+import { PLANNER } from '../links'
 
 const features = [
   { icon: Store, title: 'Vendors and payments', text: 'Compare vendors in each category, pick one and see what is left to pay.' },
@@ -12,7 +13,7 @@ export function Landing() {
   const open = unlocked()
   return (
     <>
-      <SiteHeader>{open && <a href="#planner" className={linkButton('ghost')}>Open the planner</a>}</SiteHeader>
+      <SiteHeader>{open && <a href={PLANNER} className={linkButton('ghost')}>Open the planner</a>}</SiteHeader>
       <main className="mx-auto max-w-6xl px-4 sm:px-8">
         <section className="py-16 text-center sm:py-24">
           <h1 className="mx-auto max-w-2xl text-4xl font-extrabold tracking-tight sm:text-5xl">Plan the whole wedding in one place</h1>
