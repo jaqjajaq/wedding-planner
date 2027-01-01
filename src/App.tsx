@@ -1,9 +1,13 @@
 import { Tabs } from '@base-ui/react/tabs'
 import { Database } from 'lucide-react'
 import { useEffect, useState } from 'react'
+import { unlocked } from './access'
 import { DataDialog, WeddingDialog } from './components/Settings'
 import { Button } from './components/ui'
+import { Access } from './pages/Access'
+import { Checkout } from './pages/Checkout'
 import { GuestsArea } from './pages/GuestsArea'
+import { Landing } from './pages/Landing'
 import { Planner } from './pages/Planner'
 import { Schedule } from './pages/Schedule'
 import { useStore } from './store'
@@ -15,10 +19,12 @@ const pages = [
 ]
 const symbols = { PHP: '₱', USD: '$', EUR: '€', GBP: '£' }
 
-// "#guests-seating" is the "seating" view of the guests page
+// "#guests-seating" is the "seating" view of the guests page.
+// No hash (or "#home") is the landing page, outside the planner.
 function fromHash() {
   const [id, ...rest] = location.hash.slice(1).split('-')
-  return { page: pages.find((p) => p.id === id)?.id ?? 'planner', sub: rest.join('-') }
+  const site = !id || id === 'home' ? 'home' : id === 'checkout' || id === 'access' ? id : undefined
+  return { page: site ?? pages.find((p) => p.id === id)?.id ?? 'planner', sub: rest.join('-') }
 }
 const go = (id: string) => { location.hash = id }
 
@@ -33,11 +39,18 @@ export function App() {
     return () => removeEventListener('hashchange', sync)
   }, [])
 
+  useEffect(() => { scrollTo(0, 0) }, [page])
+
+  if (page === 'home') return <Landing />
+  if (page === 'checkout') return <Checkout key={sub} result={sub} />
+  if (page === 'access') return <Access token={sub} />
+  if (!unlocked()) return <Landing />
+
   return (
     <Tabs.Root value={page} onValueChange={go}>
       <header className="border-b border-stone-200 bg-white">
         <div className="mx-auto grid max-w-6xl grid-cols-[1fr_auto] items-center px-4 sm:px-8 md:grid-cols-[1fr_auto_1fr]">
-          <p className="py-3 text-xl font-extrabold tracking-tight">Bloom</p>
+          <a href="#home" className="justify-self-start py-3 text-xl font-extrabold tracking-tight">Bloom</a>
           <Tabs.List className="order-last col-span-2 flex gap-4 overflow-x-auto md:order-none md:col-span-1">
             {pages.map((p) => (
               <Tabs.Tab key={p.id} value={p.id} onClick={() => go(p.id)} className="cursor-pointer border-b-2 border-transparent px-3 py-4 text-sm font-semibold whitespace-nowrap text-stone-600 hover:text-stone-900 data-active:border-emerald-800 data-active:text-emerald-900">
