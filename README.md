@@ -11,6 +11,17 @@ Where things are: `src/model.ts` (data types and every total), `src/store.ts` (a
 
 The price in `src/price.ts` and the landing page text are placeholders.
 
+## Live and preview
+
+Vercel builds every push.
+
+| Branch | Address |
+| --- | --- |
+| `main` | Live: https://mayaweddingplanner.vercel.app |
+| `preview` | Preview: https://mayaweddingplanner-preview.vercel.app (needs a Vercel sign-in) |
+
+Push new work to `preview`, check it there, then merge it into `main` to make it live. Planner data is kept per address, so testing on the preview never touches live data.
+
 ## Payments
 
 Checkout (`#checkout`) sends the buyer to Ganap's payment page. When Ganap confirms payment, Resend emails an access link (`#access-...`). There is no database. Opening the link sets a cookie, and on Vercel `middleware.ts` sends the planner (`/planner/`) only to browsers with a valid one. Buyers can still share their link. `pnpm dev` and `pnpm preview` do not run the check, and the single-file demo unlocks after its pretend payment.
